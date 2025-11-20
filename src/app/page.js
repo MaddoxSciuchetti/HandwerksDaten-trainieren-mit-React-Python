@@ -1,65 +1,143 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
+import React, { useState, useEffect} from "react";
+import "./globals.css";
+import Greeting from "./components/Greeting";
+
+function App() {
+
+  const [data, setdata] = useState({
+    image_url:"",
+  });
+  //Fetching data and displaying the image
+  const Fetchdata = () => {
+    fetch("http://127.0.0.1:5000/data")
+    .then((res) =>res.json())
+    .then((data) => {
+        setdata({image_url: data.image_url});
+      });
+  };
+  //?
+  useEffect(() => {
+    Fetchdata();
+  }, []);
+  // calling again - for when the button is being clicked
+  const handleClick= () => {
+    Fetchdata();
+  };
+
+  // POST request to api endpoint
+async function sendFormData(formData) {
+  await fetch('http://127.0.0.1:5000/get_user_info', {
+    method: 'POST',
+    body: formData,
+  })
+  .then((response) => response.json())
+  .then((response) => console.log(response))
+}
+
+async function handleSubmit(event) {
+  event.preventDefault();
+
+  const form = event.target;
+  const objekt = form.objekt.value;
+  const funktion = form.funktion.value;
+  const confidence = form.confidence.value;
+  const beschreibung = form.beschreibung.value;
+  const beschreibung_1 = form.beschreibung_1.value;
+  const umgebung = form.umgebung.value;
+  const gewerk = form.gewerk.value;
+
+  let formData = new FormData()
+  formData.append('objekt', objekt)
+  formData.append('funktion', funktion)
+  formData.append('confidence', confidence)
+  formData.append("beschreibung", beschreibung)
+  formData.append("beschreibung_1", beschreibung_1)
+  formData.append("umgebung", umgebung)
+  formData.append("gewerk", gewerk)
+  formData.append("image", data.image_url)
+
+
+  document.getElementById("1").value = "";
+  document.getElementById("2").value="";
+  document.getElementById("3").value="";
+  document.getElementById("4").value="";
+  document.getElementById("5").value="";
+  
+  const thankYou = document.getElementById("thankYou")
+  thankYou.classList.toggle("thankyou")
+
+
+  await sendFormData(formData);
+}
+
+//component function
+function Register() {
+  console.log('Register Page')
+}
+
+
+  //This is the jsx returning html elemnts
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    
+    
+    <div className="App">
+      <header className="App-header">
+        <h1>Train your Data</h1>
+        
+        {/*Calling a data */}
+        
+      </header>
+
+      <div className="grid-container-element" id='main_container'>
+
+        <div className="grid-child-element purple">
+          
+          {data.image_url && <img src={data.image_url} alt="Fetched" />}
+          <button onClick={Fetchdata}>Nächstes Bild</button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+
+        <div className="grid-chilld-element green">
+          <form id="contact "name="contact-form" onSubmit={handleSubmit}>
+          {/* Eventuell noch Objekt oder Situation */}
+            <div className="inputs">
+              <input id="1"name='objekt' className='register_input' placeholder="Was ist das Objekt?"></input>
+              <input id="2"name='funktion' className='register_input' placeholder="Wofür wird es benutzt?"></input>
+              <input id="3"name='confidence' className='register_input' placeholder="Sicherheit 1-10"></input>
+              <input id="4"name="beschreibung" className="register_input" placeholder="Kurze Beschreibung"/>
+              <input id="5"name="beschreibung_1" className="register_input" placeholder="Lange Beschreibung"/>
+            </div>
+          
+            <div className="selects">
+              <select name="umgebung">
+                <option value="Rohbau">Rohbau</option>
+                <option value="Kunde">Kunde</option>
+                <option value="Warenhändler">Warenhändler</option>
+              </select>
+
+              <select name="gewerk">
+                <option value="Heizung">Heizung</option>
+                <option value="Sanitär">Sanitär</option>
+                <option value="Lüftung">Lüftung</option>
+              </select>
+            </div>
+            <div>
+              <button className='input_button' >Daten senden</button>
+              <div className="thankyou" id="thankYou">Data Submitted</div>
+
+              <h1 id="confirmation"></h1>
+              {/*<input className='input_button' type='submit'></input> */}
+            </div>
+          </form>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
+
+export default App;
+
+
+

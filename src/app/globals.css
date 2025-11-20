@@ -24,3 +24,65 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+h1 {
+  font-size: 30px;
+  font-family: sans-serif;
+  font-weight: 100;
+}
+
+button{
+  padding: 5px;
+  border: 1px solid #000;
+  margin:5px;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  color: #333; 
+  padding: 50px;  
+}
+
+img {
+  object-fit: cover;
+  width: 700px;
+  height: 550px;
+}
+
+input {
+  padding: 5px;
+  margin: 5px 10;
+  box-sizing: border-box;
+  border: 2px solid black;
+  border-radius: 8px;
+
+}
+
+.selects {
+  padding: 5px;
+  margin: 5px 10;
+}
+
+.input_button {
+  padding: 5px;
+  margin: 5px 10;
+  border: 2px solid black;
+}
+
+.grid-container-element{
+  display: grid; 
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 20px;
+
+  width: 100%;
+}
+
+.grid-child-element{
+  margin: 10px;
+
+}
+
+.thankyou {
+  display: none;
+}
